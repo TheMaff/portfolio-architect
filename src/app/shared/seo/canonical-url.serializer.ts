@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
 import { DefaultUrlSerializer, UrlTree } from '@angular/router';
+import { EN_PATHS } from '../i18n/routes';
 import { PAGE_METADATA } from './page-metadata';
 
-const DEMO_PATHS: readonly string[] = [PAGE_METADATA.capture.path, PAGE_METADATA.dashboard.path, PAGE_METADATA.integration.path];
+const DEMO_PATHS: readonly string[] = [PAGE_METADATA.capture.path, PAGE_METADATA.dashboard.path, PAGE_METADATA.integration.path, ...Object.values(EN_PATHS)];
 
 /** Netlify serves directory URLs; Angular matches the existing demo route paths. */
 @Injectable()

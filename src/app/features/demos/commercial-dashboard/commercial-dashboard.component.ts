@@ -1,4 +1,5 @@
-import { Component, computed, signal } from '@angular/core';
+import { SiteLanguage } from '../../../shared/i18n/site-language';
+import { inject, Component, computed, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import {
   CHANNEL_OPTIONS,
@@ -23,6 +24,7 @@ import {
   templateUrl: './commercial-dashboard.component.html'
 })
 export class CommercialDashboardComponent {
+  readonly language = inject(SiteLanguage);
   readonly periodOptions = PERIOD_OPTIONS;
   readonly ownerOptions = [{ value: 'all' as const, label: 'Todos los responsables' }, ...OWNER_OPTIONS];
   readonly channelOptions = [{ value: 'all' as const, label: 'Todos los canales' }, ...CHANNEL_OPTIONS];
@@ -38,6 +40,9 @@ export class CommercialDashboardComponent {
   readonly maxStageCount = computed(() => Math.max(0, ...this.stages().map(stage => stage.count)));
   readonly selectedOpportunity = computed(() => this.rows().find(row => row.id === this.selectedId()) ?? null);
 
+  private readonly enMoney = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'CLP', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
+  private readonly enPercentage = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+  private readonly enDate = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
   private readonly moneyFormatter = new Intl.NumberFormat('es-CL', { style: 'currency', currency: 'CLP', maximumFractionDigits: 0 });
   private readonly percentageFormatter = new Intl.NumberFormat('es-CL', { maximumFractionDigits: 1 });
   private readonly dateFormatter = new Intl.DateTimeFormat('es-CL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
@@ -60,15 +65,15 @@ export class CommercialDashboardComponent {
   }
 
   money(value: number): string {
-    return this.moneyFormatter.format(value);
+    return (this.language.isEnglish ? this.enMoney : this.moneyFormatter).format(value);
   }
 
   percentage(value: number | null): string {
-    return value === null ? 'Sin cierres' : this.percentageFormatter.format(value) + '%';
+    return value === null ? 'Sin cierres' : (this.language.isEnglish ? this.enPercentage : this.percentageFormatter).format(value) + '%';
   }
 
   date(value: string): string {
-    return this.dateFormatter.format(new Date(value + 'T00:00:00Z'));
+    return (this.language.isEnglish ? this.enDate : this.dateFormatter).format(new Date(value + 'T00:00:00Z'));
   }
 
   barWidth(value: number, maximum: number): number {

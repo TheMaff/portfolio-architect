@@ -1,4 +1,4 @@
-<a [routerLink]="[]" fragment="contenido" class="skip-link">Saltar al contenido</a>
+<a [routerLink]="[]" fragment="contenido" class="skip-link">{{ language.text('Saltar al contenido') }}</a>
 <app-header></app-header>
 
 <main id="contenido" tabindex="-1" class="bg-brand-dark min-h-screen selection:bg-blue-700 selection:text-white">
@@ -7,5 +7,5 @@
 
 <footer class="bg-brand-dark border-t border-slate-800 px-6 py-8 text-center text-sm text-slate-400">
   <p>Marcos Flores · The Maff</p>
-  <p class="mt-2">Automatización, CRM, integraciones y dashboards para equipos de negocio.</p>
+  <p class="mt-2">{{ language.text('Automatización, CRM, integraciones y dashboards para equipos de negocio.') }}</p>
 </footer>

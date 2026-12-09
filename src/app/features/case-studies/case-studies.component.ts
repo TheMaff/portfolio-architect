@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { SiteLanguage } from '../../shared/i18n/site-language';
+import { inject, Component } from '@angular/core';
 
 @Component({
   selector: 'app-case-studies',
@@ -8,13 +9,13 @@ import { Component } from '@angular/core';
       <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-accent/5 blur-[120px]  pointer-events-none" aria-hidden="true"></div>
       <div class="max-w-6xl mx-auto px-6 sm:px-8 relative z-10">
         <div class="mb-12 max-w-3xl">
-          <p class="text-brand-accent text-sm font-semibold tracking-widest uppercase mb-4">Soluciones para tu equipo</p>
+          <p class="text-brand-accent text-sm font-semibold tracking-widest uppercase mb-4">{{ language.text('Soluciones para tu equipo') }}</p>
           <h2 id="solutions-title" class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight">
-            Herramientas conectadas.<br />
-            <span class="text-brand-accent">Procesos más simples.</span>
+            {{ language.text('Herramientas conectadas.') }}<br />
+            <span class="text-brand-accent">{{ language.text('Procesos más simples.') }}</span>
           </h2>
           <p class="text-lg text-slate-400 leading-relaxed">
-            Partimos de una necesidad concreta y definimos qué conviene automatizar, integrar o visualizar. Estos son algunos procesos en los que podemos trabajar.
+            {{ language.text('Partimos de una necesidad concreta y definimos qué conviene automatizar, integrar o visualizar. Estos son algunos procesos en los que podemos trabajar.') }}
           </p>
         </div>
         <div class="grid md:grid-cols-2 gap-6">
@@ -25,18 +26,18 @@ import { Component } from '@angular/core';
                   <path stroke-linecap="round" stroke-linejoin="round" [attr.d]="solution.icon" />
                 </svg>
               </div>
-              <h3 class="text-2xl font-bold text-white mb-3">{{ solution.title }}</h3>
-              <p class="text-slate-400 leading-relaxed mb-6">{{ solution.description }}</p>
+              <h3 class="text-2xl font-bold text-white mb-3">{{ language.text(solution.title) }}</h3>
+              <p class="text-slate-400 leading-relaxed mb-6">{{ language.text(solution.description) }}</p>
               <ul class="space-y-3 text-sm text-slate-300 mb-8">
                 @for (example of solution.examples; track example) {
                   <li class="flex items-start gap-3">
                     <span class="w-1.5 h-1.5 shrink-0 bg-brand-accent mt-2" aria-hidden="true"></span>
-                    {{ example }}
+                    {{ language.text(example) }}
                   </li>
                 }
               </ul>
-              <a href="#contacto" class="mt-auto inline-flex items-center gap-2 self-start text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
-                {{ solution.cta }}
+              <a [attr.href]="language.link('/') + '#contacto'" class="mt-auto inline-flex items-center gap-2 self-start text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
+                {{ language.text(solution.cta) }}
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-6-6 6 6-6 6" /></svg>
               </a>
             </article>
@@ -47,6 +48,7 @@ import { Component } from '@angular/core';
   `
 })
 export class CaseStudiesComponent {
+  readonly language = inject(SiteLanguage);
   readonly solutions = [
     {
       title: 'Automatización de procesos',

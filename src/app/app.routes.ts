@@ -1,7 +1,8 @@
 import { Routes } from '@angular/router';
-import { PAGE_METADATA } from './shared/seo/page-metadata';
+import { EN_PATHS } from './shared/i18n/routes';
+import { PAGE_METADATA, EN_PAGE_METADATA } from './shared/seo/page-metadata';
 
-export const routes: Routes = [
+const spanishRoutes: Routes = [
   {
     path: '',
     pathMatch: 'full',
@@ -39,4 +40,16 @@ export const routes: Routes = [
     data: { seo: PAGE_METADATA.notFound },
     loadComponent: () => import('./shared/seo/not-found.component').then(m => m.NotFoundComponent)
   }
+];
+
+const english = [EN_PAGE_METADATA.home, EN_PAGE_METADATA.capture, EN_PAGE_METADATA.dashboard, EN_PAGE_METADATA.integration];
+export const routes: Routes = [
+  ...spanishRoutes.slice(0, 4),
+  ...spanishRoutes.slice(0, 4).map((route, index) => ({
+    ...route,
+    path: EN_PATHS[(route.path ? '/' + route.path : '/')].slice(1),
+    title: english[index].title,
+    data: { seo: english[index] }
+  })),
+  ...spanishRoutes.slice(4)
 ];

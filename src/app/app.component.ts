@@ -1,5 +1,6 @@
+import { SiteLanguage } from './shared/i18n/site-language';
 import { ViewportScroller } from '@angular/common';
-import { Component } from '@angular/core';
+import { inject, Component } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 import { HeaderComponent } from './shared/components/header/header.component';
 import { AnalyticsService } from './shared/analytics/analytics.service';
@@ -12,6 +13,7 @@ import { AnalyticsService } from './shared/analytics/analytics.service';
   styleUrl: './app.component.css'
 })
 export class AppComponent {
+  readonly language = inject(SiteLanguage);
   title = 'me-pro-portfolio';
 
   constructor(viewportScroller: ViewportScroller, analytics: AnalyticsService) {

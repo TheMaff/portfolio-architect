@@ -1,3 +1,4 @@
+import { SiteLanguage } from '../../../shared/i18n/site-language';
 import { DOCUMENT, NgClass } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, ValidatorFn, Validators } from '@angular/forms';
@@ -32,6 +33,7 @@ function oneOf(values: readonly string[]): ValidatorFn {
   templateUrl: './commercial-capture.component.html'
 })
 export class CommercialCaptureComponent {
+  readonly language = inject(SiteLanguage);
   private readonly document = inject(DOCUMENT);
   private readonly formBuilder = inject(FormBuilder);
   readonly serviceOptions = SERVICE_OPTIONS;
