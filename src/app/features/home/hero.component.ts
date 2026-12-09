@@ -8,8 +8,7 @@ import { RouterLink } from '@angular/router';
   template: `
     <section id="inicio" aria-labelledby="hero-title" class="min-h-screen flex items-center justify-center bg-brand-dark text-white px-6 pt-36 pb-24 sm:px-8">
       <div class="max-w-5xl text-center">
-        <p class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 text-xs sm:text-sm font-medium text-slate-300 mb-8">
-          <span class="w-2 h-2 shrink-0 rounded-full bg-brand-accent" aria-hidden="true"></span>
+        <p class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-800/50 text-xs sm:text-sm font-medium text-slate-300 mb-8">
           Automatización · CRM · Integraciones · Dashboards
         </p>
         <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-tight">

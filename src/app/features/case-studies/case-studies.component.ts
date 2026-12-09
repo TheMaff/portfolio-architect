@@ -5,7 +5,7 @@ import { Component } from '@angular/core';
   standalone: true,
   template: `
     <section id="soluciones" aria-labelledby="solutions-title" class="py-24 scroll-mt-20 bg-brand-dark text-slate-300 relative overflow-hidden">
-      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-accent/5 blur-[120px] rounded-full pointer-events-none" aria-hidden="true"></div>
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-brand-accent/5 blur-[120px]  pointer-events-none" aria-hidden="true"></div>
       <div class="max-w-6xl mx-auto px-6 sm:px-8 relative z-10">
         <div class="mb-12 max-w-3xl">
           <p class="text-brand-accent text-sm font-semibold tracking-widest uppercase mb-4">Soluciones para tu equipo</p>
@@ -30,7 +30,7 @@ import { Component } from '@angular/core';
               <ul class="space-y-3 text-sm text-slate-300 mb-8">
                 @for (example of solution.examples; track example) {
                   <li class="flex items-start gap-3">
-                    <span class="w-1.5 h-1.5 shrink-0 rounded-full bg-brand-accent mt-2" aria-hidden="true"></span>
+                    <span class="w-1.5 h-1.5 shrink-0 bg-brand-accent mt-2" aria-hidden="true"></span>
                     {{ example }}
                   </li>
                 }
