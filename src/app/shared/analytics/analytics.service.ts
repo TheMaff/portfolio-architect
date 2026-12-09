@@ -4,7 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { NavigationEnd, Router } from '@angular/router';
 import { filter } from 'rxjs';
-import { canonicalUrl, PAGE_METADATA, SITE_URL } from '../seo/page-metadata';
+import { EN_PATHS } from '../i18n/routes';
+import { canonicalUrl, EN_PAGE_METADATA, PAGE_METADATA, SITE_URL } from '../seo/page-metadata';
 import { GA_MEASUREMENT_ID } from './measurement-id';
 
 export const ANALYTICS_MEASUREMENT_ID = new InjectionToken<string>('GA4 measurement ID', {
@@ -17,11 +18,14 @@ type AnalyticsWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
-const PUBLIC_PAGES = [PAGE_METADATA.home, PAGE_METADATA.capture, PAGE_METADATA.dashboard, PAGE_METADATA.integration];
+const PUBLIC_PAGES = [PAGE_METADATA.home, PAGE_METADATA.capture, PAGE_METADATA.dashboard, PAGE_METADATA.integration, ...Object.values(EN_PAGE_METADATA)];
 const DEMO_NAMES: Readonly<Record<string, string>> = {
   '/demos/seguimiento-comercial': 'seguimiento_comercial',
+  [EN_PATHS['/demos/seguimiento-comercial']]: 'seguimiento_comercial',
   '/demos/dashboard-comercial': 'dashboard_comercial',
-  '/demos/formulario-crm-hoja': 'formulario_crm_hoja'
+  [EN_PATHS['/demos/dashboard-comercial']]: 'dashboard_comercial',
+  '/demos/formulario-crm-hoja': 'formulario_crm_hoja',
+  [EN_PATHS['/demos/formulario-crm-hoja']]: 'formulario_crm_hoja'
 };
 
 /** Production-only measurement. Never accepts form values or arbitrary event parameters. */
@@ -55,11 +59,11 @@ export class AnalyticsService {
   }
 
   trackGenerateLead(): void {
-    if (!this.configured || this.currentPath !== '/') return;
+    if (!this.configured || (this.currentPath !== '/' && this.currentPath !== EN_PATHS['/'])) return;
     this.send('event', 'generate_lead', {
       send_to: this.measurementId,
       lead_source: 'contact_form',
-      ...this.pageParameters('/')
+      ...this.pageParameters(this.currentPath)
     });
   }
 

@@ -42,3 +42,26 @@ export const PAGE_METADATA = {
     noindex: true
   }
 } satisfies Record<string, PageMetadata>;
+
+export const EN_PAGE_METADATA = {
+  home: {
+    title: 'The Maff | Workflow Automation, CRM & Business Integrations',
+    description: 'Reduce manual work with workflow automation, CRM integrations and dashboards built for sales and operations teams.',
+    path: '/en'
+  },
+  capture: {
+    title: 'Sales Pipeline & Lead Tracking Demo | The Maff',
+    description: 'Try a sales workflow that captures inquiries, organizes opportunities and plans follow-ups using sample data.',
+    path: '/en/demos/sales-pipeline'
+  },
+  dashboard: {
+    title: 'Sales Dashboard Demo | The Maff',
+    description: 'Explore a sales dashboard with sample data. Filter opportunities by date, owner and channel to see how your metrics change.',
+    path: '/en/demos/sales-dashboard'
+  },
+  integration: {
+    title: 'Form, CRM & Spreadsheet Integration Demo | The Maff',
+    description: 'See how one inquiry updates a CRM and spreadsheet. Try validation, simulated errors and retries with sample data.',
+    path: '/en/demos/form-crm-spreadsheet'
+  }
+} satisfies Record<string, PageMetadata>;
