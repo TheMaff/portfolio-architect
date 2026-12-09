@@ -53,7 +53,7 @@ function requiredText(control: AbstractControl): ValidationErrors | null {
             <p hidden aria-hidden="true">
               <label>{{ language.text('No completar:') }} <input name="bot-field" formControlName="bot-field" tabindex="-1" autocomplete="off"></label>
             </p>
-            <fieldset [disabled]="isSubmitting()" class="space-y-5 min-w-0">
+            <fieldset [disabled]="!browserRendered() || isSubmitting()" class="space-y-5 min-w-0">
               <legend class="sr-only">{{ language.text('Datos de contacto y proceso a mejorar') }}</legend>
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
@@ -121,7 +121,7 @@ export class ContactComponent {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly formBuilder = inject(FormBuilder);
   private readonly analytics = inject(AnalyticsService);
-  private readonly browserRendered = signal(false);
+  readonly browserRendered = signal(false);
   readonly form = this.formBuilder.nonNullable.group({
     name: ['', [requiredText, Validators.maxLength(100)]],
     email: ['', [requiredText, Validators.email, Validators.maxLength(254)]],
@@ -141,7 +141,7 @@ export class ContactComponent {
   get isLocalPreview(): boolean {
     if (!isPlatformBrowser(this.platformId) || !this.browserRendered()) return false;
     const hostname = this.document.location?.hostname ?? '';
-    return !hostname || ['localhost', '127.0.0.1', '0.0.0.0', '[::1]'].includes(hostname) || hostname.endsWith('.localhost') || /^deploy-preview-\d+--themaff\.netlify\.app$/.test(hostname);
+    return hostname !== 'themaff.netlify.app';
   }
 
   isSubmitting(): boolean {
