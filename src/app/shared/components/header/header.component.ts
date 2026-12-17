@@ -6,7 +6,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-header',
   standalone: true, imports: [RouterLink],
   template: `
-    <header class="fixed top-0 w-full z-50 bg-brand-dark/95 backdrop-blur-md border-b border-slate-800/50" (keydown.escape)="closeMenu(); menuToggle.focus()">
+    <header class="fixed top-0 w-full z-50 bg-brand-dark border-b border-slate-800/50" (keydown.escape)="closeMenu(); menuToggle.focus()">
       <div class="max-w-6xl mx-auto px-6 sm:px-8 h-20 flex items-center justify-between gap-4">
         <a [routerLink]="language.link('/')" fragment="inicio" (click)="closeMenu()" [attr.aria-label]="language.text('Marcos Flores, The Maff: inicio')" class="shrink-0 font-bold text-lg tracking-tighter text-white rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
           <span class="block text-xs font-medium tracking-normal text-slate-400 sm:inline sm:text-sm">Marcos Flores <span class="hidden sm:inline">—</span></span>
