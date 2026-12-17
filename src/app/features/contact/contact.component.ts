@@ -58,24 +58,24 @@ function requiredText(control: AbstractControl): ValidationErrors | null {
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label for="contact-name" class="block text-sm font-medium text-slate-200 mb-2">{{ language.text('Nombre *') }}</label>
-                  <input id="contact-name" name="name" formControlName="name" type="text" autocomplete="name" required maxlength="100" [attr.aria-invalid]="hasError('name')" [attr.aria-describedby]="hasError('name') ? 'contact-name-error' : null" class="w-full rounded-xl border border-slate-600 bg-slate-950/60 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
+                  <input id="contact-name" name="name" formControlName="name" type="text" autocomplete="name" required maxlength="100" [attr.aria-invalid]="hasError('name')" [attr.aria-describedby]="hasError('name') ? 'contact-name-error' : null" class="w-full rounded-xl border border-slate-500 bg-slate-950/60 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
                   @if (hasError('name')) { <p id="contact-name-error" class="mt-2 text-sm text-red-300">{{ language.text('Escribe tu nombre (hasta 100 caracteres).') }}</p> }
                 </div>
                 <div>
                   <label for="contact-email" class="block text-sm font-medium text-slate-200 mb-2">{{ language.text('Correo electrónico *') }}</label>
-                  <input id="contact-email" name="email" formControlName="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" [attr.aria-invalid]="hasError('email')" [attr.aria-describedby]="hasError('email') ? 'contact-email-error' : null" class="w-full rounded-xl border border-slate-600 bg-slate-950/60 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
+                  <input id="contact-email" name="email" formControlName="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" [attr.aria-invalid]="hasError('email')" [attr.aria-describedby]="hasError('email') ? 'contact-email-error' : null" class="w-full rounded-xl border border-slate-500 bg-slate-950/60 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
                   @if (hasError('email')) { <p id="contact-email-error" class="mt-2 text-sm text-red-300">{{ language.text('Escribe un correo válido para poder responderte.') }}</p> }
                 </div>
               </div>
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
                   <label for="contact-company" class="block text-sm font-medium text-slate-200 mb-2">{{ language.text('Empresa') }} <span class="text-slate-400 font-normal">{{ language.text('(opcional)') }}</span></label>
-                  <input id="contact-company" name="company" formControlName="company" type="text" autocomplete="organization" maxlength="150" [attr.aria-invalid]="hasError('company')" [attr.aria-describedby]="hasError('company') ? 'contact-company-error' : null" class="w-full rounded-xl border border-slate-600 bg-slate-950/60 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
+                  <input id="contact-company" name="company" formControlName="company" type="text" autocomplete="organization" maxlength="150" [attr.aria-invalid]="hasError('company')" [attr.aria-describedby]="hasError('company') ? 'contact-company-error' : null" class="w-full rounded-xl border border-slate-500 bg-slate-950/60 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
                   @if (hasError('company')) { <p id="contact-company-error" class="mt-2 text-sm text-red-300">{{ language.text('Usa hasta 150 caracteres.') }}</p> }
                 </div>
                 <div>
                   <label for="contact-service" class="block text-sm font-medium text-slate-200 mb-2">{{ language.text('¿En qué necesitas ayuda? *') }}</label>
-                  <select id="contact-service" name="service" formControlName="service" required [attr.aria-invalid]="hasError('service')" [attr.aria-describedby]="hasError('service') ? 'contact-service-error' : null" class="w-full rounded-xl border border-slate-600 bg-slate-950 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
+                  <select id="contact-service" name="service" formControlName="service" required [attr.aria-invalid]="hasError('service')" [attr.aria-describedby]="hasError('service') ? 'contact-service-error' : null" class="w-full rounded-xl border border-slate-500 bg-slate-950 text-white px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
                     <option value="" disabled>{{ language.text('Selecciona una opción') }}</option>
                     <option value="automatizacion">{{ language.text('Automatización de procesos') }}</option>
                     <option value="crm">{{ language.text('CRM y seguimiento comercial') }}</option>
@@ -87,12 +87,12 @@ function requiredText(control: AbstractControl): ValidationErrors | null {
               </div>
               <div>
                 <label for="contact-process" class="block text-sm font-medium text-slate-200 mb-2">{{ language.text('¿Qué proceso quieres mejorar? *') }}</label>
-                <textarea id="contact-process" name="process" formControlName="process" rows="4" required maxlength="3000" [placeholder]="language.text('Por ejemplo: recibimos consultas en varios canales y perdemos el seguimiento de los clientes.')" [attr.aria-invalid]="hasError('process')" [attr.aria-describedby]="hasError('process') ? 'contact-process-error' : null" class="w-full rounded-xl border border-slate-600 bg-slate-950/60 text-white placeholder:text-slate-400 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60"></textarea>
+                <textarea id="contact-process" name="process" formControlName="process" rows="4" required maxlength="3000" [placeholder]="language.text('Por ejemplo: recibimos consultas en varios canales y perdemos el seguimiento de los clientes.')" [attr.aria-invalid]="hasError('process')" [attr.aria-describedby]="hasError('process') ? 'contact-process-error' : null" class="w-full rounded-xl border border-slate-500 bg-slate-950/60 text-white placeholder:text-slate-400 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60"></textarea>
                 @if (hasError('process')) { <p id="contact-process-error" class="mt-2 text-sm text-red-300">{{ language.text('Cuéntame qué quieres mejorar (hasta 3000 caracteres).') }}</p> }
               </div>
               <div>
                 <label for="contact-tools" class="block text-sm font-medium text-slate-200 mb-2">{{ language.text('Herramientas que usan hoy') }} <span class="text-slate-400 font-normal">{{ language.text('(opcional)') }}</span></label>
-                <input id="contact-tools" name="tools" formControlName="tools" type="text" maxlength="500" [placeholder]="language.text('Por ejemplo: Excel, HubSpot, correo, sistema de ventas…')" [attr.aria-invalid]="hasError('tools')" [attr.aria-describedby]="hasError('tools') ? 'contact-tools-error' : null" class="w-full rounded-xl border border-slate-600 bg-slate-950/60 text-white placeholder:text-slate-400 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
+                <input id="contact-tools" name="tools" formControlName="tools" type="text" maxlength="500" [placeholder]="language.text('Por ejemplo: Excel, HubSpot, correo, sistema de ventas…')" [attr.aria-invalid]="hasError('tools')" [attr.aria-describedby]="hasError('tools') ? 'contact-tools-error' : null" class="w-full rounded-xl border border-slate-500 bg-slate-950/60 text-white placeholder:text-slate-400 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:border-blue-400 disabled:opacity-60">
                 @if (hasError('tools')) { <p id="contact-tools-error" class="mt-2 text-sm text-red-300">{{ language.text('Usa hasta 500 caracteres.') }}</p> }
               </div>
               <p id="contact-privacy" class="text-sm text-slate-400 leading-relaxed">{{ language.text('Usaré estos datos para responder tu consulta y conversar sobre tu proyecto. Evita incluir contraseñas o información confidencial.') }}</p>
