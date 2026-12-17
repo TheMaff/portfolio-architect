@@ -16,7 +16,7 @@ function requiredText(control: AbstractControl): ValidationErrors | null {
     <section id="contacto" aria-labelledby="contact-title" class="py-24 bg-brand-dark border-t border-slate-800/50">
       <div class="max-w-7xl mx-auto px-6 sm:px-8 grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
         <div class="lg:col-span-2">
-          <span class="text-blue-400 font-semibold text-sm uppercase tracking-widest">{{ language.text('Conversemos') }}</span>
+          <span class="text-brand-signal font-semibold text-sm uppercase tracking-widest">{{ language.text('Conversemos') }}</span>
           <h2 id="contact-title" class="text-3xl sm:text-4xl font-bold text-white mt-4 mb-6">{{ language.text('¿Qué proceso te está quitando tiempo?') }}</h2>
           <p class="text-slate-300 text-lg leading-relaxed mb-8">
             {{ language.text('Cuéntame qué necesita tu equipo. Podemos revisar cómo automatizar tareas, ordenar el seguimiento comercial o conectar tus herramientas.') }}
@@ -96,7 +96,7 @@ function requiredText(control: AbstractControl): ValidationErrors | null {
                 @if (hasError('tools')) { <p id="contact-tools-error" class="mt-2 text-sm text-red-300">{{ language.text('Usa hasta 500 caracteres.') }}</p> }
               </div>
               <p id="contact-privacy" class="text-sm text-slate-400 leading-relaxed">{{ language.text('Usaré estos datos para responder tu consulta y conversar sobre tu proyecto. Evita incluir contraseñas o información confidencial.') }}</p>
-              <button type="submit" [disabled]="isSubmitting()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold px-7 py-3.5 rounded-xl transition disabled:opacity-60 disabled:cursor-wait focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400">
+              <button type="submit" [disabled]="isSubmitting()" class="w-full sm:w-auto bg-brand-signal hover:bg-brand-signal-hover text-brand-signal-ink font-semibold px-7 py-3.5 rounded-full transition-colors disabled:opacity-60 disabled:cursor-wait focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-signal">
                 {{ language.text(isSubmitting() ? 'Enviando consulta…' : 'Enviar consulta') }}
               </button>
             </fieldset>
