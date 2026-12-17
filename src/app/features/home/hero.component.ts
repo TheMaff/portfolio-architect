@@ -7,16 +7,16 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section id="inicio" aria-labelledby="hero-title" class="min-h-screen flex items-center justify-center bg-brand-dark text-white px-6 pt-36 pb-24 sm:px-8">
+    <section id="inicio" aria-labelledby="hero-title" class="min-h-screen flex items-center justify-center bg-brand-dark text-white px-6 pt-28 pb-16 sm:px-8 sm:pt-36 sm:pb-24">
       <div class="max-w-5xl text-center">
-        <p class="text-xs sm:text-sm font-semibold tracking-wide text-slate-400 mb-6">
+        <p class="text-xs sm:text-sm font-semibold tracking-wide text-slate-400 mb-4 sm:mb-6">
           {{ language.text('Automatización · CRM · Integraciones · Dashboards') }}
         </p>
-        <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 tracking-tight leading-tight">
+        <h1 id="hero-title" class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 sm:mb-6 tracking-tight leading-tight">
           {{ language.text('Menos tareas manuales.') }}
           <span class="block text-brand-signal">{{ language.text('Más tiempo para tu negocio.') }}</span>
         </h1>
-        <p class="text-lg sm:text-xl text-slate-300 mb-10 max-w-3xl mx-auto leading-relaxed">
+        <p class="text-base sm:text-xl text-slate-300 mb-6 sm:mb-10 max-w-3xl mx-auto leading-relaxed">
           {{ language.text('Conecto tus herramientas, organizo tu seguimiento comercial y transformo tus datos en información útil para decidir. Soluciones pensadas para la forma en que trabaja tu equipo.') }}
         </p>
         <div class="flex flex-col sm:flex-row gap-4 justify-center">
