@@ -7,7 +7,7 @@ import { RouterLink } from '@angular/router';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <section id="demos" aria-labelledby="demo-showcase-title" class="py-20 md:py-24 bg-slate-900/30 border-t border-slate-800/50">
+    <section id="demos" aria-labelledby="demo-showcase-title" class="py-20 md:py-24 bg-[#17243a] border-t border-slate-800/50">
       <div class="max-w-6xl mx-auto px-6 md:px-8">
         <div class="max-w-3xl mb-10">
           <p class="text-sm font-semibold tracking-widest uppercase text-blue-400 mb-4">{{ language.text('Pruébalo en una demo') }}</p>
@@ -28,7 +28,7 @@ import { RouterLink } from '@angular/router';
               <li class="flex gap-3"><span class="text-blue-300" aria-hidden="true">→</span> {{ language.text('Asigna responsable y próxima tarea.') }}</li>
               <li class="flex gap-3"><span class="text-blue-300" aria-hidden="true">→</span> {{ language.text('Revisa el tablero y el historial.') }}</li>
             </ul>
-            <a [routerLink]="language.link('/demos/seguimiento-comercial')" class="mt-auto inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white text-sm text-center font-semibold px-5 py-3.5 rounded-full transition-colors">{{ language.text('Probar demo comercial') }} <span aria-hidden="true">→</span></a>
+            <a [routerLink]="language.link('/demos/seguimiento-comercial')" class="mt-auto inline-flex items-center justify-center gap-3 bg-blue-700 hover:bg-blue-800 text-white text-sm text-center font-semibold px-5 py-3.5 rounded-full transition-colors">{{ language.text('Probar demo comercial') }} <span aria-hidden="true">→</span></a>
           </article>
           <article aria-labelledby="dashboard-demo-heading" class="flex flex-col rounded-3xl border border-slate-700 bg-slate-900/60 p-6 sm:p-7 lg:p-6">
             <div class="flex items-center justify-between gap-4 mb-7">
@@ -42,7 +42,7 @@ import { RouterLink } from '@angular/router';
               <li class="flex gap-3"><span class="text-blue-300" aria-hidden="true">→</span> {{ language.text('Compara gráficos e indicadores conectados.') }}</li>
               <li class="flex gap-3"><span class="text-blue-300" aria-hidden="true">→</span> {{ language.text('Consulta las oportunidades detrás de cada cifra.') }}</li>
             </ul>
-            <a [routerLink]="language.link('/demos/dashboard-comercial')" class="mt-auto inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white text-sm text-center font-semibold px-5 py-3.5 rounded-full transition-colors">{{ language.text('Probar dashboard comercial') }} <span aria-hidden="true">→</span></a>
+            <a [routerLink]="language.link('/demos/dashboard-comercial')" class="mt-auto inline-flex items-center justify-center gap-3 bg-blue-700 hover:bg-blue-800 text-white text-sm text-center font-semibold px-5 py-3.5 rounded-full transition-colors">{{ language.text('Probar dashboard comercial') }} <span aria-hidden="true">→</span></a>
           </article>
           <article aria-labelledby="integration-demo-heading" class="flex flex-col rounded-3xl border border-slate-700 bg-slate-900/60 p-6 sm:p-7 lg:p-6">
             <div class="flex items-center justify-between gap-4 mb-7">
@@ -56,7 +56,7 @@ import { RouterLink } from '@angular/router';
               <li class="flex gap-3"><span class="text-blue-300" aria-hidden="true">→</span> {{ language.text('Crea o actualiza el contacto y su fila.') }}</li>
               <li class="flex gap-3"><span class="text-blue-300" aria-hidden="true">→</span> {{ language.text('Simula errores y reintenta sin duplicar.') }}</li>
             </ul>
-            <a [routerLink]="language.link('/demos/formulario-crm-hoja')" class="mt-auto inline-flex items-center justify-center gap-3 bg-blue-600 hover:bg-blue-700 text-white text-sm text-center font-semibold px-5 py-3.5 rounded-full transition-colors">{{ language.text('Probar integración') }} <span aria-hidden="true">→</span></a>
+            <a [routerLink]="language.link('/demos/formulario-crm-hoja')" class="mt-auto inline-flex items-center justify-center gap-3 bg-blue-700 hover:bg-blue-800 text-white text-sm text-center font-semibold px-5 py-3.5 rounded-full transition-colors">{{ language.text('Probar integración') }} <span aria-hidden="true">→</span></a>
           </article>
         </div>
         <p class="text-sm text-slate-400 mt-6">{{ language.text('Son simulaciones independientes. No se conectan a un CRM ni envían mensajes; los datos de una demo no se trasladan a la otra.') }}</p>
